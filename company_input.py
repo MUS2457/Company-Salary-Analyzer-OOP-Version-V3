@@ -1,4 +1,6 @@
-from company_oop import Employee
+from company_oop import Employee, Department
+
+
 def get_department():
     while True:
         department = input("Enter department: ('done' to finish and 'exit' to quit").strip()
@@ -43,15 +45,16 @@ def company_data():
             break
         elif department == 'done' :
             break
-        section = Employee(department)
+        section = Department(department)
         while True:
             employee = get_employee(department)
             if employee == "done" :
                 break
             salary = get_salary(department, employee)
 
-            section.add_department(employee, salary)
+            section.add_employee(employee, salary)
         company[department] = section
 
     return company
+
 
