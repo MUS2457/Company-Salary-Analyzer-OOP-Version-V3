@@ -1,7 +1,7 @@
 class Employee:
-    def __init__(self, name):
-        self.name = name
+    def __init__(self, department):
+        self.department = department
         self.departments = {}
 
-    def add_department(self, department,salary):
-        self.departments[department] = salary
+    def add_department(self, employee,salary):
+        self.departments[employee] = salary

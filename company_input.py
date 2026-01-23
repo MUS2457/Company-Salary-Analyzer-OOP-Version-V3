@@ -1,3 +1,4 @@
+from company_oop import Employee
 def get_department():
     while True:
         department = input("Enter department: ('done' to finish and 'exit' to quit").strip()
@@ -32,4 +33,25 @@ def get_salary(department, employee):
         except ValueError :
             print("Invalid salary")
             continue
+
+def company_data():
+    company = {}
+    while True:
+        department = get_department()
+        if department == 'exit' :
+            print("Exiting program")
+            break
+        elif department == 'done' :
+            break
+        section = Employee(department)
+        while True:
+            employee = get_employee(department)
+            if employee == "done" :
+                break
+            salary = get_salary(department, employee)
+
+            section.add_department(employee, salary)
+        company[department] = section
+
+    return company
 
