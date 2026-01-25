@@ -48,3 +48,10 @@ def top_low_paid_employees(data):
             lowest_paid_employee,lowest_paid_employee_department
     )
 
+def top_low_paid_department(data):
+    if not data:
+        return None,None
+    average_department = average_salary_per_department(data)
+    top_paid_department = max(average_department, key=average_department.get)
+    low_paid_department = min(average_department, key=average_department.get)
+    return top_paid_department,low_paid_department
