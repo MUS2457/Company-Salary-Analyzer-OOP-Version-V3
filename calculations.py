@@ -1,4 +1,4 @@
-def total_salaries(data):
+def company_stats(data):
 
     if data :
         total_salary = 0
@@ -55,3 +55,14 @@ def top_low_paid_department(data):
     top_paid_department = max(average_department, key=average_department.get)
     low_paid_department = min(average_department, key=average_department.get)
     return top_paid_department,low_paid_department
+
+def get_departments_above_company_average(data):
+    if not data:
+        return {}
+    above_average = {}
+    tl_salaries,tl_employees,average_company = company_stats(data)
+    average_department = average_salary_per_department(data)
+    for departments,averages in average_department.items():
+        if averages > average_company:
+            above_average[departments] = averages
+    return above_average
