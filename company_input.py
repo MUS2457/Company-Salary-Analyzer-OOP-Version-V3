@@ -1,4 +1,4 @@
-from company_oop import Employee, Department
+from company_oop import Department
 
 
 def get_department():

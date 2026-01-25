@@ -1,6 +1,13 @@
 def total_salaries(data):
-    total_salary = 0
-    for name ,student in data.items():
-        total_salary += student.salary
-        number_of_employees = len(student.employee)
-        average_salary_across_company= round(total_salary / number_of_employees,1)
+
+    if data :
+        total_salary = 0
+        number_of_employees = 0
+        for name ,student in data.items():
+            for employee,salary in student.departments.items():
+                total_salary += salary
+                number_of_employees += 1
+        average_salary_company = total_salary/number_of_employees if number_of_employees > 0 else 0
+        return total_salary,number_of_employees,average_salary_company
+    return None,None,None
+
