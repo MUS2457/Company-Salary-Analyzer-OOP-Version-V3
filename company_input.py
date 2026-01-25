@@ -1,6 +1,5 @@
 from company_oop import Department
 
-
 def get_department():
     while True:
         department = input("Enter department: ('done' to finish and 'exit' to quit").strip()

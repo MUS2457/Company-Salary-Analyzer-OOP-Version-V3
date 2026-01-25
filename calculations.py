@@ -21,3 +21,30 @@ def average_salary_per_department(data):
         average_salary = salaries/employee_count if employee_count > 0 else 0
         average_department[department] = average_salary
     return average_department
+
+def top_low_paid_employees(data):
+    if not data:
+        return ()
+    amount_top = float("-inf")
+    amount_low = float("inf")
+
+    top_paid_employee = ""
+    lowest_paid_employee = ""
+    top_paid_employee_department = ""
+    lowest_paid_employee_department = ""
+    for department,section in data.items():
+        for employee,salary in section.departments.items():
+            if salary>amount_top :
+                amount_top = salary
+                top_paid_employee = employee
+                top_paid_employee_department = department
+
+            if  salary < amount_low :
+                amount_low = salary
+                lowest_paid_employee = employee
+                lowest_paid_employee_department = department
+
+    return (top_paid_employee,top_paid_employee_department,
+            lowest_paid_employee,lowest_paid_employee_department
+    )
+
