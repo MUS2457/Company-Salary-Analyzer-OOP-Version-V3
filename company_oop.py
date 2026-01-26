@@ -5,3 +5,14 @@ class Department:
 
     def add_employee(self, employee,salary):
         self.departments[employee] = salary
+
+    def to_dict(self):
+        return {
+            'department': self.department,'employees':self.departments
+        }
+
+    @classmethod
+    def from_dict(cls, dictionary):
+        section = dictionary['department']
+        section.departments = dictionary['employees']
+        return section
