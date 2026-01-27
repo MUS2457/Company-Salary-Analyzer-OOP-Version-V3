@@ -13,6 +13,7 @@ class Department:
 
     @classmethod
     def from_dict(cls, dictionary):
-        section = dictionary['department']
+        section = cls(dictionary['department'])
         section.departments = dictionary['employees']
         return section
+
