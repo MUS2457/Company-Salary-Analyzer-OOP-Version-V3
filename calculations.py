@@ -45,7 +45,8 @@ def top_low_paid_employees(data):
                 lowest_paid_employee_department = department
 
     return (top_paid_employee,top_paid_employee_department,
-            lowest_paid_employee,lowest_paid_employee_department
+            lowest_paid_employee,lowest_paid_employee_department,
+            amount_top,amount_low
     )
 
 def top_low_paid_department(data):
