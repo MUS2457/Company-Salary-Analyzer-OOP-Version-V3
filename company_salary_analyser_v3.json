@@ -1,0 +1,18 @@
+{
+    "30-01-2026 19:23:25": {
+        "It": {
+            "department": "It",
+            "employees": {
+                "Muma": 455555.0,
+                "Ahmed": 567789.0
+            }
+        },
+        "Buissness": {
+            "department": "Buissness",
+            "employees": {
+                "Mona": 789067.0,
+                "Hamza": 7685995.0
+            }
+        }
+    }
+}

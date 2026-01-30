@@ -55,7 +55,9 @@ def top_low_paid_department(data):
     average_department = average_salary_per_department(data)
     top_paid_department = max(average_department, key=average_department.get)
     low_paid_department = min(average_department, key=average_department.get)
-    return top_paid_department,low_paid_department
+    return (top_paid_department,low_paid_department,
+            average_department[top_paid_department],average_department[low_paid_department]
+    )
 
 def get_departments_above_company_average(data):
     if not data:
